@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top, #ffafbd, #ffc3a0);
+        color: white;
+        overflow-x: hidden;
+        text-align: center;
+    }
+
+    /* Background particles */
+    canvas#bgCanvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+
+    h1 {
+        margin-top: 20px;
+        font-size: 2.8rem;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    .typewriter {
+        display: inline-block;
+        max-width: 85%;
+        text-align: left;
+        font-size: 1.2rem;
+        line-height: 1.6;
+        border-right: 2px solid rgba(255,255,255,0.75);
+        white-space: pre-wrap;
+        overflow: hidden;
+        animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+        0%, 50%, 100% {border-color: transparent;}
+        25%, 75% {border-color: white;}
+    }
+
+    .images {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px auto;
+    max-width: 1000px;
+}
+
+.images img {
+    width: 100%;
+    aspect-ratio: 3 / 4; /* keeps portrait shape */
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.images img:hover {
+    transform: scale(1.05);
+}
+
+    /* Fullscreen image view */
+    #imageModal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0; top: 0;
+        width: 100%; height: 100%;
+        background-color: rgba(0,0,0,0.9);
+    }
+    #imageModal img {
+        max-width: 90%;
+        max-height: 90%;
+        margin-top: 5%;
+        border-radius: 10px;
+        box-shadow: 0 0 20px white;
+    }
+    #imageModal span {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        font-size: 40px;
+        color: white;
+        cursor: pointer;
+    }
+
+    /* Heart + Petals */
+    .floating {
+        position: fixed;
+        animation: floatUp 6s linear forwards;
+        pointer-events: none;
+    }
+    @keyframes floatUp {
+        0% {transform: translateY(0); opacity: 1;}
+        100% {transform: translateY(-800px); opacity: 0;}
+    }
+
+    /* Music Button */
+    .music-control {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(255,255,255,0.4);
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        color: #800033;
+        cursor: pointer;
+        backdrop-filter: blur(6px);
+        border: none;
+        animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+        0% {box-shadow: 0 0 5px rgba(255,255,255,0.6);}
+        50% {box-shadow: 0 0 20px rgba(255,255,255,0.9);}
+        100% {box-shadow: 0 0 5px rgba(255,255,255,0.6);}
+    }
+
+    /* Open Heart Button */
+    .love-btn {
+        padding: 15px 35px;
+        background-color: #ff4b5c;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        color: white;
+        cursor: pointer;
+        margin: 30px auto;
+        display: inline-block;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+    }
+    .love-btn:hover {
+        background-color: #e84118;
+        transform: scale(1.05);
+    }
+
+    /* Handwritten note */
+    .note-img {
+        max-width: 90%;
+        margin: 20px auto;
+        display: none;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<button class="music-control" onclick="toggleMusic()">Play Music</button>
+<audio id="bgMusic" loop>
+    <source src="Hasi (Female Version) - (Raag.Fm).mp3" type="audio/mp3">
+</audio>
+
+<h1>❤️ For my love ❤️</h1>
+
+<div id="typewriter" class="typewriter"></div>
+
+<button class="love-btn" onclick="openHeart()">💌 Open My Heart</button>
+
+<div class="images">
+ 
+    <img src="./apsara.jpg" onclick="openImage(this.src)">
+    <img src="./cutu.jpg" onclick="openImage(this.src)">
+    <img src="./diva.jpg" onclick="openImage(this.src)">
+    <img src="./guddu.jpg" onclick="openImage(this.src)">
+
+    <img src="./laddo.jpg" onclick="openImage(this.src)">
+    <img src="./lippuu.jpg" onclick="openImage(this.src)">
+    <img src="./naughty.jpg" onclick="openImage(this.src)">
+    <img src="./nody.jpg" onclick="openImage(this.src)">
+
+    <img src="./pyaru.jpg" onclick="openImage(this.src)">
+    <img src="./sweetu.jpg" onclick="openImage(this.src)">
+    <img src="./pookoo.jpg" onclick="openImage(this.src)">
+    <img src="./cheekii.jpg" onclick="openImage(this.src)">
+    
+</div>
+
+<!-- Fullscreen Image Modal -->
+<div id="imageModal">
+    <span onclick="closeImage()">&times;</span>
+    <img id="modalImg">
+</div>
+
+<script>
+const apologyText = 
+`My baby doll  
+I know I have made mistakes. I know I’ve hurt you at times when all I ever wanted was to make you smile.  
+I am so sorry… truly, from my heart. Every single tear of yours feels like a wound to me.  
+I wish I could go back and hold you instead of letting you feel alone, but all I can do now is promise to never let you feel that way again.  
+
+Tum meri duniya ho... tum meri har subah ka reason ho.  
+Meri life ka engine ho tum, jo mujhe chalata hai, jo mujhe better banata hai.  
+Tum meri light ho, meri brightness, meri happiness ka source.  
+Aur sach kahu, tum meri sabse badi strength bhi ho aur meri sabse pyari weakness bhi.  
+
+Pata hai, tumse milne ke baad meri duniya ka rang hi badal gaya.  
+Tumne mujhe sikhaya ki pyaar sirf lafzon se nahi, par har chhoti chhoti baaton, care, aur samajhne se hota hai.  
+
+Main tumse wada karta hu... chahe kuch bhi ho jaye, main tumhare saath hamesha khada rahunga.  
+Main tumhara safe space banunga, tumhara cheerleader, tumhara best friend, aur tumhara biggest fan.  
+Aur haan... main tumhe har din itna pyaar karunga ki tum kabhi bhi apne aap ko kam na samjho.  
+
+I love you... more than my words can explain, more than my actions have ever shown, and more than I ever thought I could love anyone.  
+Tum meri hamesha ho… meri girl, meri queen, meri forever. ❤️
+`;
+
+let i = 0;
+function typeWriter() {
+    if (i < apologyText.length) {
+        document.getElementById("typewriter").textContent += apologyText.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+typeWriter();
+
+/* Music Control */
+const bgMusic = document.getElementById("bgMusic");
+function toggleMusic() {
+    if (bgMusic.paused) {
+        bgMusic.play();
+        event.target.textContent = "Pause Music";
+    } else {
+        bgMusic.pause();
+        event.target.textContent = "Play Music";
+    }
+}
+
+/* Hearts + Petals Animation */
+function openHeart() {
+    let symbols = [
+        { emoji: "❤️", size: "50px" },
+        // { emoji: "🌹", size: "40px" },
+        { emoji: "🥰", size: "50px" },
+        // { emoji: "🍫", size: "40px" },
+        // { emoji: "🫀", size: "50px" },
+        { emoji: "🐰", size: "40px" },
+        { emoji: "🐷", size: "50px" },
+        // { emoji: "🐒", size: "40px" },
+        // { emoji: "🌸", size: "50px" },
+        // { emoji: "🌼", size: "40px" }
+    ];
+
+    let total = 100; // total floating emojis
+    for (let i = 0; i < total; i++) {
+        let randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+        setTimeout(() => {
+            createFloating(randomSymbol.emoji, randomSymbol.size);
+        }, i * 150); // 150ms delay between each
+    }
+
+    // Show the note image after a short delay
+    setTimeout(() => {
+        document.getElementById("noteImg").style.display = "block";
+        document.getElementById("noteImg").style.animation = "fadeIn 2s forwards";
+    }, total * 150 + 500);
+}
+
+function createFloating(symbol, size) {
+    let elem = document.createElement("div");
+    elem.className = "floating";
+    elem.innerHTML = symbol;
+    elem.style.left = Math.random() * window.innerWidth + "px";
+    elem.style.top = window.innerHeight + "px";
+    elem.style.fontSize = size;
+    elem.style.position = "fixed";
+    elem.style.zIndex = "9999";
+
+    // Random animation speed
+    let duration = 4000 + Math.random() * 3000; // 4s to 7s
+
+    elem.animate(
+        [
+            { transform: `translate(0, 0) rotate(0deg) scale(1)`, opacity: 1 },
+            {
+                transform: `translate(${Math.random() * 100 - 50}px, -${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg) scale(${0.5 + Math.random()})`,
+                opacity: 0
+            }
+        ],
+        {
+            duration: duration,
+            easing: "ease-out",
+            fill: "forwards"
+        }
+    );
+
+    document.body.appendChild(elem);
+    setTimeout(() => elem.remove(), duration);
+}
+
+/* Image Modal */
+function openImage(src) {
+    document.getElementById("modalImg").src = src;
+    document.getElementById("imageModal").style.display = "block";
+}
+function closeImage() {
+    document.getElementById("imageModal").style.display = "none";
+}
+
+/* Background particles */
+const canvas = document.getElementById("bgCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let particles = [];
+for (let p = 0; p < 50; p++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.5,
+        dy: (Math.random() - 0.5) * 0.5
+    });
+}
+function animateParticles() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "rgba(255,255,255,0.6)";
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+</script>
+</body>
+</html>
